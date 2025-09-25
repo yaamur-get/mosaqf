@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>وصف حالة المسجد – تقرير ختامي</title>
+  <style>
+    :root{
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --ink:#08704C;
+      --muted:#6b7280;
+      --accent:#08704C;
+      --ring:rgba(14,165,233,.25);
+      --success:#16a34a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.8;
+    }
+    .container{
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    header{
+      background:linear-gradient(135deg, rgba(14,165,233,.12), rgba(99,102,241,.10));
+      border:1px solid #e5e7eb;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(2,6,23,.05);
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-size: clamp(22px, 4vw, 32px);
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+    }
+    @media (min-width: 800px){
+      .grid{ grid-template-columns: 1.2fr .8fr; }
+    }
+    .card{
+      background:var(--card);
+      border-radius: 16px;
+      border:1px solid #e5e7eb;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(2,6,23,.04);
+    }
+    h2{
+      font-size: 18px;
+      margin:0 0 12px 0;
+      border-right: 4px solid var(--accent);
+      padding-right: 8px;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap:10px 14px;
+      font-size: 14px;
+    }
+    .kv div:nth-child(odd){
+      color:var(--muted);
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#ecfeff;
+      color:#03a135;
+      font-size:12px;
+      border:1px solid #bae6fd;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:12px;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      border:0;
+    }
+    .btn:focus{ outline:4px solid var(--ring); outline-offset:2px;}
+    .muted{ color:var(--muted); font-size:13px;}
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    .thumb{
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid #e5e7eb;
+      background:#fafafa;
+      aspect-ratio: 16/9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#94a3b8;
+      font-size:13px;
+    }
+    footer{
+      margin-top:18px; 
+      font-size:12px; 
+      color:var(--muted);
+      text-align:center;
+    }
+    .pdf-embed{
+      width:100%;
+      height: 640px;
+      border:1px solid #e5e7eb;
+      border-radius: 12px;
+    }
+    .ok { color: var(--success); font-weight:700;}
+    code{background:#f3f4f6;padding:2px 6px;border-radius:6px;direction:ltr;}
+  </style>
+</head>
+<body>
+  <!-- يمكنك ضبط رابط PDF هنا إن أردت: data-pdf="report.pdf" -->
+  <div class="container">
+    <header>
+      <h1 id="title">مسجد حمود العصيمي – الدمام (حي طيبة)</h1>
+      <p class="subtitle">تم تنفيذ أعمال تجهيز للمساجد شملت توريد الفرش الجديد، وتركيب مساعدات للظهر لراحة المصلين، إضافةً إلى تركيب خلطات المياه الحديثة وسخانات المياه. يهدف المشروع إلى تحسين مستوى الخدمات والمرافق وتهيئة بيئة أكثر راحة للمصلين</p>
+    </header>
+
+    <div class="grid" style="margin-top:16px">
+      <section class="card">
+        <h2>الوصف المختصر</h2>
+        <p>
+          تمت زيارة المسجد ميدانياً وتقييم حالته العامة. شملت الأعمال تحسينات في النظافة والصيانة
+          وبعض التركيبات التي تُسهم في راحة المصلين وتحسين مظهر الموقع.
+        </p>
+
+        <h2 style="margin-top:18px">ما جرى في المشروع</h2>
+        <ul>
+          <li>صيانة عامة وإصلاحات أساسية.</li>
+          <li>تنظيف شامل للمصلى والمرافق.</li>
+          <li>تركيب مستلزمات ضرورية بحسب الحاجة.</li>
+        </ul>
+
+       
+        
+
+      </section>
+
+      <aside class="card">
+        <h2>بيانات أساسية</h2>
+        <div class="kv">
+          <div>اسم المسجد</div><div id="mosqueName">مسجد حمود العصيمي</div>
+          <div>الموقع</div><div>الدمام – حي طيبة</div>
+          <div>المشرف</div><div>عايض التميمي</div>
+          <div>تاريخ التقرير</div><div>26/06/2025</div>
+        </div>
+        <hr style="margin:16px 0; border:0; border-top:1px solid #eee">
+        <div>
+          <span class="pill">تقرير PDF</span>
+          
+          <a id="pdfBtn" class="btn" href="#" download>تحميل التقرير PDF</a>
+          
+        </div>
+      </aside>
+    </div>
+
+    
+
+  </div>
+
+  <script>
+    // ✅ قراءة رابط ملف PDF من ?pdf= أو من data-pdf على الـbody
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const pdfParam = params.get('pdf');
+      const fallback = document.body.getAttribute('data-pdf'); // مثال: data-pdf="report.pdf"
+      const pdfUrl = pdfParam || fallback || "";
+
+      const btn = document.getElementById('pdfBtn');
+      const frame = document.getElementById('pdfFrame');
+      const state = document.getElementById('pdfState');
+
+      if (pdfUrl){
+        btn.href = pdfUrl;
+        btn.download = "";
+        frame.src = pdfUrl;
+        state.innerHTML = '<span class="ok">تم تحميل رابط PDF للمعاينة والتنزيل.</span>';
+      } else {
+        btn.href = "#";
+        frame.removeAttribute('src');
+      }
+    })();
+  </script>
+</body>
+</html>

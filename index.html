@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>خريطة المساجد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+
+  <!-- الشريط الجانبي -->
+  <div id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3 id="sidebar-title">تفاصيل المسجد</h3>
+      <button class="close-btn" onclick="closeSidebar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="sidebar-content" id="sidebar-content">
+      <div class="mosque-details">
+        <div class="detail-item">
+          <i class="fas fa-mosque"></i>
+           <span class="detail-label">اسم المسجد:</span>
+          <span id="mosque-name">اسم المسجد</span>
+        </div>
+          <div class="detail-item">
+          <i class="fas fa-tags"></i>
+           <span class="detail-label">الفئة:</span>
+          <span id="mosque-tag">الفئة</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-map-marker-alt"></i>
+            <span class="detail-label">الحي/ المدينة:</span>
+          <span id="mosque-location">الموقع</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-ruler-combined"></i>
+            <span class="detail-label">مساحة المسجد:</span>
+          <span id="mosque-area">السعة: غير محددة</span><span>متر مربع</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-users"></i>
+            <span class="detail-label">عدد المصلين:</span>
+          <span id="mosque-capacity">الحالة</span> <span>مصلي</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-tools"></i>
+            <span class="detail-label">سنة البناء:</span>
+          <span id="mosque-year">الصيانة: غير محددة</span> <span>هجري</span>
+        </div>
+         
+        <h4>المرافق</h4>
+         <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">مصلى الرجال:</span>
+          <span id="mosque-mens-prayer-room">الصيانة: غير محددة</span>
+        </div> 
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">دورة مياة الرجال:</span>
+          <span id="mosque-mens-wc">الصيانة: غير محددة</span>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">مصلى النساء:</span>
+          <span id="mosque-womens-prayer-room">الصيانة: غير محددة</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">سكن إمام المسجد:</span>
+          <span id="mosque-em-house">الصيانة: غير محددة</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">سكن مؤذن المسجد</span>
+          <span id="mosque-mo-house">الصيانة: غير محددة</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">دورات مياة النساء</span>
+          <span id="mosque-womens-wc">الصيانة: غير محددة</span>
+        </div> 
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">غرفة حارس:</span>
+          <span id="mosque-guard-room">الصيانة: غير محددة</span>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">مستودع:</span>
+          <span id="mosque-storage">الصيانة: غير محددة</span>
+        </div> 
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+            <span class="detail-label">حلقات تحفيظ:</span>
+          <span id="mosque-quran-circles">الصيانة: غير محددة</span>
+        </div> 
+         <h4> </h4>
+        <a href="./test.html"  class="detail-item"  style="display:block; text-decoration:none; color:inherit; padding:8px 12px; border:1px solid #e5e7eb; border-radius:8px; background:#fff;">
+          <i class="fas fa-link"></i>
+            <span class="detail-label">رابط المشروع</span>
+          <span id="mosque-link">انقر لزيارة الموقع</span>
+        </a> 
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- زر البحث -->
+  <div id="searchBox">
+    <div class="search-container">
+      <div class="search-input-group">
+        <input type="text" id="searchInput" placeholder="ابحث عن مسجد..." onkeypress="if(event.key === 'Enter') searchMosque()">
+        <button class="btn-search" onclick="searchMosque()">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+      <select id="filterSelect" onchange="filterMosques()">
+  <option value="all">الكل</option>
+  <option value="مكتملة">مكتملة</option>
+  <option value="قيد التنفيذ">قيد التنفيذ</option>
+  <option value="تحتاج للدعم">تحتاج للدعم</option>
+  
+</select>
+
+    </div>
+  </div>
+   <button id="showStatsBtn" class="show-stats-btn">
+  <i class="fas fa-chart-bar"></i> عرض الإحصائيات
+   </button>
+<div id="statsBox" class="stats-box">
+  <div class="stats-header">
+    <h6>📊  إحصائيات المساجد التي عملت عليه يعمر</h6>
+    <button class="close-btn" id="closeStatsBtn">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+       <span class="stat-icon"> </span><i class="fas fa-mosque"></i></span>
+      <span class="stat-title">مجموع المساجد والجوامع</span>
+      <span class="stat-value">764</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"></span> <i class="fas fa-mosque"></i></span>
+      <span class="stat-title">عدد المساجد</span>
+      <span class="stat-value">504</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"> </span> <i class="fas fa-mosque"></i></span>
+      <span class="stat-title">عدد الجوامع</span>
+      <span class="stat-value">260</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"> </span> <i class="fas fa-city"></i></span>
+      <span class="stat-title">الاحياء المخدومة</span>
+      <span class="stat-value">21</span>
+    </div>
+    <div class="stat-card">
+       <span class="stat-icon"> </span><i class="fas fa-check-circle"></i></span>
+      <span class="stat-title"> المساجد التي تم العمل عليها</span>
+      <span class="stat-value">512</span>
+    </div>
+     
+       <div class="stat-card">
+       <span class="stat-icon"> </span><i class="fas fa-tree"></i></span>
+      <span class="stat-title"> الاراضي الدينية المتاحة</span>
+      <span class="stat-value">7</span>
+    </div>
+    
+  </div>
+</div>
+
+  <!-- نافذة منبثقة بسيطة للمسجد -->
+  <div id="mosquePopup" class="mosque-popup"></div>
+  
+  <div class="legend">
+  <h6>🧭 مفتاح الخريطة</h6>
+  
+  <div class="legend-item">
+    <div class="legend-marker">
+      <div class="mosque-marker">
+        <div class="mosque-icon under-construction"></div>
+      </div>
+    </div>
+    <span>تمت الصيانة</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-marker">
+      <div class="mosque-marker">
+        <div class="mosque-icon needs-support"></div>
+      </div>
+    </div>
+    <span>قيد العمل</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-marker">
+      <div class="mosque-marker">
+        <div class="mosque-icon completed"></div>
+      </div>
+    </div>
+    <span>----</span>
+  </div>
+  <!-- هنا ننقل تحتاج للدعم قبل أرض -->
+  
+  
+</div>
+
+  </div>
+  <!-- Scripts -->
+   
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    const statsBox = document.getElementById('statsBox');
+    const showStatsBtn = document.getElementById('showStatsBtn');
+    const closeStatsBtn = document.getElementById('closeStatsBtn');
+
+    // عند الضغط على زر "عرض الإحصائيات"
+    showStatsBtn.addEventListener('click', () => {
+      statsBox.style.display = 'block';
+      showStatsBtn.style.display = 'none';
+    });
+
+    // عند الضغط على زر "إغلاق الإحصائيات"
+    closeStatsBtn.addEventListener('click', () => {
+      statsBox.style.display = 'none';
+      showStatsBtn.style.display = 'flex';
+    });
+
+    // إخفاء statsBox مبدئيًا عند بداية الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      statsBox.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
